@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-parchment: #E3D6C3;
+  --color-parchment-light: #ECE1D0;
+  --color-parchment-deep: #D5C5AE;
+
+  --color-olive: #6B724E;
+  --color-olive-deep: #565D3E;
+  --color-olive-muted: #7C8360;
+
+  --color-espresso: #1A1815;
+  --color-espresso-muted: #4D473D;
+  --color-cream: #F3ECE1;
+  --color-roast: #4B3322;
+
+  --color-veg: #3F7A38;
+  --color-nonveg: #B5332A;
+}
+
+@layer base {
+  :root {
+    --bg-parchment: #E3D6C3;
+    --bg-olive: #6B724E;
+    --ink-espresso: #1A1815;
+    --ink-cream: #F3ECE1;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-parchment);
+    color: var(--ink-espresso);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle paper grain overlay for tactile print-menu feel */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Magic UI-inspired smooth infinite marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #D5C5AE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6B724E;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #565D3E;
+}
+
+/* Hide horizontal scrollbar on category pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
