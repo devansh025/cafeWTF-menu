@@ -73,7 +73,7 @@ export function HeroSection({ onJumpToChapter }: HeroSectionProps) {
               From velvety{' '}
               <span className="font-semibold text-[#1A1815]">espresso pours</span> and{' '}
               <span className="font-semibold text-[#1A1815]">@lazy_gayak Special</span> mocktails
-              to stone-baked pizzas, toasted wraps, and penne pastas — crafted fresh to order.
+              to stone-baked pizzas, toasted wraps, and penne pastas, crafted fresh to order.
             </p>
 
             <div className="hero-stagger flex flex-wrap items-center gap-3 pt-1">
